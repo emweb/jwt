@@ -11,7 +11,7 @@
   dd p { margin-top: 0px; }
   dd div { margin: 10px 0px; }
 </style>
-<title>JWt 4.15.0</title>
+<title>JWt 4.15.1</title>
 </head>
 <body>
 
@@ -25,10 +25,58 @@ newer version of JWt. It lists changes in the library that may break
 the way you build JWt, the way you configure JWt or the JWt API and
 behaviour. It also indicates the main changes from version to version.
 
+<h2>Release 4.15.1 (December 7, 2026)</h2>
+
+<dl class="section note">
+  <h4>Vulnerability</h4>
+  <dt>CVE ???</dt>
+  <dd>
+    Fixed a vulnerability with JavaScript events that could be exploited for DoS attacks by sending a message with a signal pretending
+    to have a very large number of arguments. See
+    <a href="https://redmine.emweb.be/issues/14968" target="_blank">Issue #14968</a> for more details.
+    <br/>
+    We recommend anyone vulnerable to DoS attacks to upgrade live deployments of his application to the latest JWt version.
+  </dd>
+</dl>
+
+<p>JWt 4.15.1 is a patch release that addresses the following issue:</p>
+
+<ul>
+  <li>
+    <a href="https://redmine.emweb.be/issues/14885" target="_blank">Issue #14885</a>:
+    <a href="eu/webtoolkit/jwt/WApplication.UpdateLock.html#release()" target="_blank">WApplication.UpdateLock.release()</a>
+    and
+    <a href="eu/webtoolkit/jwt/WtServlet.html#post(eu.webtoolkit.jwt.WApplication,java.lang.Runnable,java.lang.Runnable)" target="_blank">WtServlet.post()</a>
+    now release the session lock they took, even when processing the queued
+    events or pushing the updates throws an exception, for example in the
+    fallback function of a task posted to a session that has quit or expired.
+    Previously, the session stayed locked.
+  </li>
+  <li>
+    <a href="https://redmine.emweb.be/issues/14995" target="_blank">Issue #14995</a>:
+    ensured that ownership of <a href="eu/webtoolkit/jwt/WMenuItem.html" target="_blank">WMenuItem</a>
+    content it correctly passed, when it is removed from a
+    <a href="eu/webtoolkit/jwt/WTabWidget.html" target="_blank">WTabWidget</a>.
+  </li>
+  <li>
+    <a href="https://redmine.emweb.be/issues/14978" target="_blank">Issue #14978</a>:
+    fixed a crash when opening a popup after re-rendering and destroying a
+    <a href="eu/webtoolkit/jwt/WDateEdit.html" target="_blank">WDateEdit</a> or
+    <a href="eu/webtoolkit/jwt/WTimeEdit.html" target="_blank">WTimeEdit</a>.
+  </li>
+  <li>
+    <a href="https://redmine.emweb.be/issues/14959" target="_blank">Issue #14959</a>:
+    fixed a crash happening when setting an
+    <a href="eu/webtoolkit/jwt/WLineEdit.html#setInputMask(java.lang.String,java.util.EnumSet)" target="_blank">input mask</a> of a single character to a
+    <a href="eu/webtoolkit/jwt/WLineEdit.html" target="_blank">WLineEdit</a>.
+  </li>
+</ul>
+
 <h2>Release 4.15.0 (October 28, 2026)</h2>
 
 <dl class="section note">
-  <dt><strong>Vulnerability</strong></dt>
+  <h4>Vulnerability</h4>
+  <dt>CVE ???</dt>
   <dd>
     Fixed the possibility to skip MFA when logging in via the register popup of the
     <a href="eu/webtoolkit/jwt/auth/AuthWidget.html" target="_blank">auth.AuthWidget</a> when registration is enabled (this is not the default). See

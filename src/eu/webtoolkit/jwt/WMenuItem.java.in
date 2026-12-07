@@ -731,23 +731,20 @@ if ( ! ( parentMenuParent != null) ||   parentMenuParent.isSelected ()) {
           
   */
   public WWidget getRemoveContents() {
+   WWidget  stackedContents = this.getContentsInStack();
    WWidget  contents =  this.oContents_;
+   final WWidget result =  this.uContents_;
     this.oContents_ = null;
- WWidget  c = this.getContentsInStack();
-  if ( c != null) {
-     WWidget w  =   c.getParent().removeWidget(c);
-    if (   this.oContentsContainer_ != null) {
-      return    this.oContentsContainer_.removeWidget(contents);
+if ( stackedContents != null) {
+     WWidget detached =  stackedContents.removeFromParent ();
+    if ( stackedContents == contents) {
+      return detached;
     }
-    else  {
-      return w;
+    if (  ! ( result != null) &&  detached != null &&  contents != null) {
+      return  detached.removeWidget(contents);
     }
   }
-  else  {
-     final WWidget result =  this.uContents_;
-      this.uContents_ = null;
-return result;
-  }
+  return result;
   }
   /**
   

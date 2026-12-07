@@ -1133,10 +1133,17 @@ break;
   this.init ();
 }
     public void release() {
-    if ( this.isHaveLock()) { 
-         this.session_.processQueuedEvents ( this);
+    if ( this.isHaveLock()) {
+      try { 
+           this.session_.processQueuedEvents ( this);
 if (    this.session_.triggerUpdate_) { 
-           this.session_.pushUpdates ();
+             this.session_.pushUpdates ();
+}
+      }
+      catch (final RuntimeException e ) { 
+           this.session_.getMutex().unlock ();
+attachThreadToHandler (  this.prevHandler_);
+throw e;
 } 
          this.session_.getMutex().unlock ();
 }
@@ -1567,7 +1574,7 @@ if ( handler.getResponse() != null) {
    this.setState (WebSession.State.Loaded,    this.controller_.getConfiguration().getSessionTimeout());
 if (wasSuspended) {
     if (    this.env_.hasAjax() &&     this.controller_.getConfiguration().reloadIsNewSession ()) { 
-         this.app_.doJavaScript ("Wt4_15_0.history.removeSessionId()");
+         this.app_.doJavaScript ("Wt4_15_1.history.removeSessionId()");
   this.sessionIdInUrl_ = false;
 }
         this.app_.unsuspended ().trigger();
@@ -1900,7 +1907,7 @@ break;
 break;
     case Dynamic:
      JavaScriptEvent jsEvent  = new JavaScriptEvent(); 
-    jsEvent.get (request, se);
+    jsEvent.get (request, se,  s.getArgumentCount());
   s.processDynamic (jsEvent);
 }
   }
@@ -1994,7 +2001,7 @@ if ( signalE.equals("hash")) {
              String  hashE = request.getParameter ( se + "_");
             if ( hashE != null) { 
                this.changeInternalPath ( hashE, handler.getResponse());
-    this.app_.doJavaScript ("Wt4_15_0.scrollHistory();");
+    this.app_.doJavaScript ("Wt4_15_1.scrollHistory();");
 }
             else  { 
                this.changeInternalPath ("", handler.getResponse());

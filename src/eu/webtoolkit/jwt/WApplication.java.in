@@ -2542,8 +2542,8 @@ if (name.length()==0) {
   this.loadingIndicator_ = indicator;
 if (   this.loadingIndicator_ != null) { 
        this.domRoot_.addWidget (indicator);
-   this.showLoadJS.setJavaScript (  "function(o,e) {Wt4_15_0.inline('" +    this.loadingIndicator_.getId() + "');}");
-   this.hideLoadJS.setJavaScript (  "function(o,e) {Wt4_15_0.hide('" +    this.loadingIndicator_.getId() + "');}");
+   this.showLoadJS.setJavaScript (  "function(o,e) {Wt4_15_1.inline('" +    this.loadingIndicator_.getId() + "');}");
+   this.hideLoadJS.setJavaScript (  "function(o,e) {Wt4_15_1.hide('" +    this.loadingIndicator_.getId() + "');}");
     this.loadingIndicator_.hide ();
 }
   }
@@ -3250,7 +3250,7 @@ if (   this.session_.isUseUglyInternalPaths()) {
 if (   this.domRoot2_ != null) { 
        this.domRoot2_.enableAjax ();
 } 
-   this.doJavaScript (  "Wt4_15_0.ajaxInternalPaths(" + WWebWidget.jsStringLiteral (  this.resolveRelativeUrl ( this.getBookmarkUrl("/"))) + ");");
+   this.doJavaScript (  "Wt4_15_1.ajaxInternalPaths(" + WWebWidget.jsStringLiteral (  this.resolveRelativeUrl ( this.getBookmarkUrl("/"))) + ");");
 if (   this.visibilityState_ !=  this.getEnvironment().getVisibilityState()) {  
     this.visibilityState_ =  this.getEnvironment().getVisibilityState();
   this.visibilityChanged_.trigger(  this.visibilityState_);
@@ -3495,27 +3495,25 @@ if (   this.visibilityState_ !=  this.getEnvironment().getVisibilityState()) {
   }
    void addExposedSignal(AbstractEventSignal  signal) {
    String s  =   signal.encodeCmd ();
+  if (   signal.exposedApp_ == this) {
+    return ;
+  }
     this.exposedSignals_.put(s, signal);
+  signal.exposedApp_ = this;
 logger.debug(new StringWriter().append("addExposedSignal: ").append(s).toString());
 }
    void removeExposedSignal(AbstractEventSignal  signal) {
    String s  =   signal.encodeCmd ();
   if (   this.exposedSignals_.remove(s) != null) {
       this.justRemovedSignals_.add(s);
+}  
+  signal.exposedApp_ = null;
 logger.debug(new StringWriter().append("removeExposedSignal: ").append(s).toString());
 }
-  else  {
-    logger.debug(new StringWriter().append("removeExposedSignal of non-exposed ").append(s).append("??").toString());
-}
-  }
    AbstractEventSignal  decodeExposedSignal(final String signalName) {
    AbstractEventSignal  i =  this.exposedSignals_.get(signalName);
-  if ( i != null) {
-    return i;
-  }
-  else  {
-    return null;
-  }
+   AbstractEventSignal  signal =  i != null? i: null;
+  return    signal != null &&   signal.getOwner() != null? signal: null;
   }
    String encodeSignal(final String objectId, final String name) {
   return   objectId + '.' + name;
@@ -3668,7 +3666,7 @@ if (!   this.internalPathValid_) {
   for ( int i =    this.javaScriptPreamble_.size () -   this.newJavaScriptPreamble_; 
   i <    this.javaScriptPreamble_.size ();++ i) {
      final WJavaScriptPreamble preamble =  this.javaScriptPreamble_.get(i);
-     String scope  =    preamble.scope == JavaScriptScope.ApplicationScope?  this.getJavaScriptClass(): "Wt4_15_0";
+     String scope  =    preamble.scope == JavaScriptScope.ApplicationScope?  this.getJavaScriptClass(): "Wt4_15_1";
     if (  preamble.type == JavaScriptObjectType.JavaScriptFunction) {
       out.append(scope).append('.').append(  preamble.name).append(" = function() { return (").append(  preamble.src).append(").apply(").append(scope).append(", arguments) };\n");
 }

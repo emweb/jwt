@@ -54,7 +54,7 @@ import org.slf4j.LoggerFactory;
   public String tid ;
   public String response ;
   public List<String> userEventArgs ;
-  public void get(final WebRequest request, final String se) {
+  public void get(final WebRequest request, final String se, int maxArgs) {
    String s  = se;
    int seLength = se.length (); 
     this.type=  getStringParameter (request, concat (s, seLength, "type"));
@@ -92,7 +92,16 @@ if (  request.getParameter (concat (s, seLength, "altKey")) != null) {
   this.viewportWidth = parseIntParameter (request, concat (s, seLength, "width"), 0);
   this.viewportHeight = parseIntParameter (request, concat (s, seLength, "height"), 0);
    this.response=  getStringParameter (request, concat (s, seLength, "response"));
- int uean =parseIntParameter (request, concat (s, seLength, "an"), 0); 
+ int uean =parseIntParameter (request, concat (s, seLength, "an"), 0);
+   int parameterCount =  request.getParameterMap ().size ();
+  if ( parameterCount < uean) {
+    logger.error(new StringWriter().append("User event argument count (").append(String.valueOf(uean)).append(") exceeds parameter count (").append(String.valueOf(parameterCount)).append("). Using parameter count instead.").toString());
+uean = parameterCount;
+}
+  if ( uean > maxArgs) {
+    logger.error(new StringWriter().append("User event argument count (").append(String.valueOf(uean)).append(") exceeds the expected argument count (").append(String.valueOf(maxArgs)).append("). Only the first ").append(String.valueOf(maxArgs)).append(" arguments will be used.").toString());
+uean = maxArgs;
+} 
     this.userEventArgs.clear ();
 for ( int i =0; 
   i < uean;++ i) {
@@ -102,6 +111,9 @@ for ( int i =0;
 decodeTouches (getStringParameter (request, concat (s, seLength, "ttouches")),   this.targetTouches);
 decodeTouches (getStringParameter (request, concat (s, seLength, "ctouches")),   this.changedTouches);
 }
+  public  final void get(final WebRequest request, final String se)  {
+    get(request, se, 1000);
+  }
   public  JavaScriptEvent() {
   this.key = "";
   this.modifiers = EnumSet.noneOf(KeyboardModifier.class);

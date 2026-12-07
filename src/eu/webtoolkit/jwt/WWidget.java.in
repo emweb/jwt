@@ -515,7 +515,7 @@ super.remove();
  String side  =   orientation == Orientation.Horizontal? ".Horizontal": ".Vertical";
    String canAdjustX  =  adjustOrientations.contains(Orientation.Horizontal)? "true": "false";
    String canAdjustY  =  adjustOrientations.contains(Orientation.Vertical)? "true": "false"; 
-   this.doJavaScript (           "Wt4_15_0.positionAtWidget('" +  this.getId() + "','" +  widget.getId() + "',Wt4_15_0" + side + "," + "false," + canAdjustX + "," + canAdjustY + ");");
+   this.doJavaScript (           "Wt4_15_1.positionAtWidget('" +  this.getId() + "','" +  widget.getId() + "',Wt4_15_1" + side + "," + "false," + canAdjustX + "," + canAdjustY + ");");
 }
   /** 
   
@@ -1304,7 +1304,7 @@ super.remove();
           
   */
   public String getJsRef() {
-  return   "Wt4_15_0.$('" +  this.getId() + "')";
+  return   "Wt4_15_1.$('" +  this.getId() + "')";
   }
   /**
   
@@ -2404,6 +2404,14 @@ return result;
   private BitSet flags_ ;
   private LinkedList<AbstractEventSignal> eventSignals_ ;
    List<AbstractEventSignal> jsignals_ ;
+  // private void removeJSignal(AbstractEventSignal  signal) ;
+   void updateJSignalIds() {
+  for (AbstractEventSignal  signal :  this.jsignals_) {
+    if (   signal.exposedApp_ != null) { 
+         signal.exposedApp_.addExposedSignal (signal);
+}
+  }
+  }
    WWidget  parent_ ;
   static class ThemeStyle {
     private static Logger logger = LoggerFactory.getLogger(ThemeStyle.class);

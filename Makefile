@@ -1,4 +1,4 @@
-JWT_VERSION=4.15.0
+JWT_VERSION=4.15.1
 
 # Servlet classifier: `javax` for Servlet <= 4
 ifndef CLASSIFIER

@@ -508,9 +508,11 @@ if (  this.isHidden ()) {
   return ObjectUtils.cast( super.getValidator(), WTimeValidator.class);
   }
   protected void render(EnumSet<RenderFlag> flags) {
-  if ( flags.contains(RenderFlag.Full) && !  this.isNativeControl()) { 
-     WApplication.getInstance().addGlobalWidget (  this.popup_);
-  this.defineJavaScript ();
+  if ( flags.contains(RenderFlag.Full) && !  this.isNativeControl()) {
+    if (! (    this.popup_.getParent() != null)) { 
+       WApplication.getInstance().addGlobalWidget (  this.popup_);
+} 
+     this.defineJavaScript ();
 } 
    super.render (flags);
 }
@@ -603,7 +605,7 @@ if (! (currentValue!=null && currentValue.isValid())) {
   private void defineJavaScript() {
    WApplication  app =WApplication.getInstance(); 
    app.loadJavaScript ("js/WTimeEdit.js", wtjs1 ());
- String jsObj  =       "new Wt4_15_0.WTimeEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.popup_.getId()) + ");"; 
+ String jsObj  =       "new Wt4_15_1.WTimeEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.popup_.getId()) + ");"; 
    this.setJavaScriptMember (" WTimeEdit", jsObj);
  final AbstractEventSignal b =  this.mouseMoved ();
    final AbstractEventSignal c =  this.keyWentDown (); 

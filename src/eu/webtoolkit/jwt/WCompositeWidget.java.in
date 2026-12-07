@@ -369,6 +369,7 @@ if (   this.impl_ != null) {
   }
   public void setId(final String id) { 
      this.impl_.setId (id);
+  this.updateJSignalIds ();
 }
   public WWidget  find(final String name) {
   if ( this.getObjectName().equals(name)) {

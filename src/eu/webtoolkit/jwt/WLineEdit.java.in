@@ -479,7 +479,7 @@ if (    this.isRendered () &&   this.inputMask_.length()!=0 &&   this.javaScript
   public void setSelection(int start, int length) {
    String s  = String.valueOf(start);
    String e  = String.valueOf( start + length); 
-   this.doJavaScript (      "Wt4_15_0.setUnicodeSelectionRange(" +  this.getJsRef() + "," + s + "," + e + ")");
+   this.doJavaScript (      "Wt4_15_1.setUnicodeSelectionRange(" +  this.getJsRef() + "," + s + "," + e + ")");
 }
   /**
   
@@ -809,7 +809,7 @@ hadIgnoredChar = true;
   return text;
   }
   private void processInputMask() {
-  if (   this.inputMask_.charAt(    this.inputMask_.length () - 2) == ';') {  
+  if (     this.inputMask_.length () >= 2 &&    this.inputMask_.charAt(    this.inputMask_.length () - 2) == ';') {  
     this.spaceChar_ =   this.inputMask_.charAt(    this.inputMask_.length () - 1);
    this.inputMask_=    this.inputMask_.substring(0, 0 +     this.inputMask_.length () - 2);
 };
@@ -883,7 +883,7 @@ hadIgnoredChar = true;
    app.loadJavaScript ("js/WLineEdit.js", wtjs1 ());
  String space  = ""; 
   space+=    this.spaceChar_;
- String jsObj  =                 "new Wt4_15_0.WLineEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + WWebWidget.jsStringLiteral (  this.mask_) + "," + WWebWidget.jsStringLiteral (  this.raw_) + "," + WWebWidget.jsStringLiteral (  this.displayContent_) + "," + WWebWidget.jsStringLiteral (  this.case_) + "," + WWebWidget.jsStringLiteral (space) + "," + (   this.inputMaskFlags_.contains(InputMaskFlag.KeepMaskWhileBlurred)? "0x1": "0x0") + ");"; 
+ String jsObj  =                 "new Wt4_15_1.WLineEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + WWebWidget.jsStringLiteral (  this.mask_) + "," + WWebWidget.jsStringLiteral (  this.raw_) + "," + WWebWidget.jsStringLiteral (  this.displayContent_) + "," + WWebWidget.jsStringLiteral (  this.case_) + "," + WWebWidget.jsStringLiteral (space) + "," + (   this.inputMaskFlags_.contains(InputMaskFlag.KeepMaskWhileBlurred)? "0x1": "0x0") + ");"; 
    this.setJavaScriptMember (" WLineEdit", jsObj);
  final AbstractEventSignal b =  this.mouseMoved ();
    final AbstractEventSignal c =  this.keyWentDown (); 

@@ -413,9 +413,11 @@ if (  this.isHidden ()) {
 }
   }
   protected void render(EnumSet<RenderFlag> flags) {
-  if ( flags.contains(RenderFlag.Full) && !  this.isNativeControl()) { 
-     WApplication.getInstance().addGlobalWidget (  this.popup_);
-  this.defineJavaScript ();
+  if ( flags.contains(RenderFlag.Full) && !  this.isNativeControl()) {
+    if (! (    this.popup_.getParent() != null)) { 
+       WApplication.getInstance().addGlobalWidget (  this.popup_);
+} 
+     this.defineJavaScript ();
  WDateValidator dv  =  this.getDateValidator();
     if ( dv != null) { 
        this.setTop ( dv.getTop());
@@ -526,7 +528,7 @@ if (  this.isHidden ()) {
   private void defineJavaScript() {
    WApplication  app =WApplication.getInstance(); 
    app.loadJavaScript ("js/WDateEdit.js", wtjs1 ());
- String jsObj  =       "new Wt4_15_0.WDateEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.popup_.getId()) + ");"; 
+ String jsObj  =       "new Wt4_15_1.WDateEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.popup_.getId()) + ");"; 
    this.setJavaScriptMember (" WDateEdit", jsObj);
  final AbstractEventSignal b =  this.mouseMoved ();
    final AbstractEventSignal c =  this.keyWentDown (); 

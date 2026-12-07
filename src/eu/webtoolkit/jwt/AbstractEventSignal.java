@@ -197,6 +197,7 @@ public abstract class AbstractEventSignal extends AbstractSignal {
 	private String name_;
 	private static AtomicInteger nextId_ = new AtomicInteger(0);
 	private WObject sender_;
+	WApplication exposedApp_;
 
 	AbstractEventSignal(String name, WObject sender, boolean autoLearn) {
 		sender_ = sender;

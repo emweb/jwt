@@ -875,7 +875,7 @@ if ( this.isLoaded()) {
   private void defineJavaScript() {
    WApplication  app =WApplication.getInstance(); 
    app.loadJavaScript ("js/WDateTimeEdit.js", wtjs1 ());
- String jsObj  =       "new Wt4_15_0.WDateTimeEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.uPopup_.getId()) + ");"; 
+ String jsObj  =       "new Wt4_15_1.WDateTimeEdit(" +  app.getJavaScriptClass() + "," +  this.getJsRef() + "," + jsStringLiteral (   this.uPopup_.getId()) + ");"; 
    this.setJavaScriptMember (" WDateTimeEdit", jsObj);
  final AbstractEventSignal b =  this.mouseMoved ();
    final AbstractEventSignal c =  this.keyWentDown (); 
